@@ -228,7 +228,7 @@ async function loadYourSchool(){
   el.innerHTML='<div class="empty">Loading live school data…</div>';
   try{
     const metric=await getSchoolMetric(school);
-    const snap=await db.collection('submissions').where('school','==',school).get();
+    const snap=await db.collection('submissions').where('school','==',school).where('status','==','approved').get();
     const subs=[];
     snap.forEach(d=>{const x=d.data();if(x.status==='approved'&&x.school===school)subs.push({id:d.id,...x});});
     const start=metric.currentMonthStart?.toDate?metric.currentMonthStart.toDate():null;
